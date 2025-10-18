@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int sie[101];
+
+void sieve(int n) {
+    for (int i = 0; i <= n; i++) sie[i] = 0;
+    sie[0] = sie[1] = 1;
+
+    for (int i = 4; i <= n; i += 2) sie[i] = 1;
+
+    for (int i = 3; i * i <= n; i += 2) {
+        if (sie[i] == 1) continue;
+        for (int j = i * i; j <= n; j = j + 2 * i)
+            sie[j] = 1;
+    }
+
+    for (int i = 0; i <= n; i++)
+        if (sie[i] == 0)
+            cout << i << " ";
+}
+
+int main() {
+    int n;
+    cin >> n;
+    sieve(n);
+    return 0;
+}
